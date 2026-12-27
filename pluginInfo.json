@@ -1,0 +1,23 @@
+{
+    "repoName": "fpp-KioskManager",
+    "name": "Kiosk Manager",
+    "description": "Enhanced kiosk display management, local fallback content and automatic recovery for Falcon Player.",
+    "allowUpdates": 0,
+    "versions": [
+        {
+            "minFPPVersion": "10.6",
+            "maxFPPVersion": "0",
+            "branch": "main",
+            "sha": ""
+        }
+    ],
+    "privacy": {
+        "summary": "Local kiosk display management. No telemetry or external communication in this development version.",
+        "sends": [],
+        "collects": [],
+        "sensors": [],
+        "remoteAccess": "none",
+        "systemChanges": [],
+        "closedCode": false
+    }
+}
