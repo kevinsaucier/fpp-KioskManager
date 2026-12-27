@@ -1,23 +1,19 @@
 {
-    "repoName": "fpp-KioskManager",
-    "name": "Kiosk Manager",
-    "description": "Enhanced kiosk display management, local fallback content and automatic recovery for Falcon Player.",
-    "allowUpdates": 0,
-    "versions": [
-        {
-            "minFPPVersion": "10.6",
-            "maxFPPVersion": "0",
-            "branch": "main",
-            "sha": ""
-        }
-    ],
-    "privacy": {
-        "summary": "Local kiosk display management. No telemetry or external communication in this development version.",
-        "sends": [],
-        "collects": [],
-        "sensors": [],
-        "remoteAccess": "none",
-        "systemChanges": [],
-        "closedCode": false
-    }
+  "repoName": "fpp-KioskManager",
+  "name": "Kiosk Manager",
+  "description": "Local kiosk display management, configurable webpage, fallback content and automatic recovery for Falcon Player.",
+  "allowUpdates": 0,
+  "versions": [
+    {"minFPPVersion": "10.6", "maxFPPVersion": "0", "branch": "main", "sha": ""}
+  ],
+  "privacy": {
+    "summary": "Displays the administrator-configured webpage and checks its availability. No telemetry is collected or sent.",
+    "sends": [{"to": "The configured display and optional health endpoint", "what": "Ordinary browser and HTTP health requests, including the configured URL and any URL query parameters", "why": "Display the selected content and detect service availability", "alwaysOn": false}],
+    "collects": [],
+    "sensors": [],
+    "remoteAccess": "none",
+    "systemChanges": ["Installs a narrowly scoped Apache header configuration for the fullscreen kiosk wrapper; reloads Apache. Optionally changes the native KioskUrl through the FPP settings API at administrator request."],
+    "closedCode": false,
+    "other": "Settings and fallback assets are kept under /home/fpp/media/config and /home/fpp/media/plugindata. The configured remote webpage may collect data independently. Only administrators should configure endpoints, which may include local network addresses. Settings and fallback assets remain after uninstall."
+  }
 }
